@@ -1,0 +1,102 @@
+V2.01.001 :	Support W55FA93 with SD booting USB firmware
+V2.01.002 :	Add musb.bin to support W55FA91 and fix some 
+		low USB performance desktop may connect W55FA91 fail issue
+V2.01.003 :	Fix V2.01.002 still use 16 bytes file name to access W55FA93 issue
+V2.01.004 :	Add FA93_musb.bin to support W55FA93 ver C,
+		the W55FA93 ver C does not need SD boot disk
+v2.01.005 :	Fix the negative capacity issue
+                Change SDHC Frequency from 50MHz to 24MHz
+v2.01.006 :	Fix unable to specify the Image execute address of Logo in SD card option
+v2.01.007 :	Support "Enable SD format" option for SD solution
+v2.01.008 :	Support SD port 0/1/2 operations
+		Support display SPI flash size
+		Fix Turbowriter SPI add Logo issue (Logo execute address can't be set)
+v2.01.011 :	For VA91/VA93/FA95 and Fix SPI(Raw data) issue
+		Fix SPI(Raw data) issue - Turbowriter sends Boot code header every 64KB.
+		FA95 Turbowriter 1st version
+		User can add Optional marker in Boot Header by adding information in TurboWriter.ini.  
+		User can let IBR to set Value to Register when USB Booting by adding information in TurboWriter.ini. 
+		Ex: Set Register 0xB0003000 to 0x00130456	
+			[USER_DEFINE]
+ 			 B0003000 = 00130456
+v2.10.001 :	Modify connect flow for FA95C 
+v2.10.002 :	Fix the MakeROM function for FA93/95
+		Add new function in SPI(Raw Data) - Read back from SPI	
+		Using SPIFLASH ID.ini function to support the SPI flash that not support (Size unit is KB)
+v2.10.003 :	Fix Turbowriter firmware size limitation
+		Support FA92
+v2.20.001 :	Support N3290xD & N3290xE
+		Support [USER_DEFINE] option for N329x in INI file
+			[N3290 USER_DEFINE]
+			[N3291 USER_DEFINE]
+			[N3292 USER_DEFINE]
+v2.20.002 :	Support NAND UBIFS mode in ini file  V NAND_MODE = 0/1:Normal Mode/UBIFS Mode
+v2.20.003 :	Remove NAND UBIFS mode in ini file
+		Support NAND/SPI UBIFS Image
+v2.20.004 :	Fix N3292 (D Version) USB Booting Fail issue when DRAM Calibration Fails.
+v2.20.005 :	Fix the issue of TurboWriter under Windows 10 64 bits.
+v2.20.006 :	Add NAND Bad Block Rule CMD.
+v2.30.002 :	Support N3290xG & N3290xH
+v2.30.003 :	Fix Booting fail issue without USER DEFINE SETTING
+
+[N3290]
+2010/12/08-v05: Fix wrong booting marker in block 0
+2010/12/28-v05: Support Samsung K9F8G08U0M (1GB with SLC 4K page) NAND chip
+2011/01/03-v05: Fix change to SD card detect error issue
+		Change USB control flow to fix USB booting sometimes connect TurboWriter fail issue
+2011/03/07-v05: Fix unable to specify the Image execute address of Logo in SD card option
+2011/03/21-v05: Fix erase system area fail if there is no reserved area setting
+2011/06/15-v05: Support H27UAG8T2A 4K page Nand
+2011/07/06-v05: Support "Enable SD format" option for SD solution
+2011/08/19-v05: Support SD port 0/1/2 operations
+		Support display SPI flash size
+		Fix long NAND option response time if without NAND flash
+		Fix Turbowriter SPI add Logo issue (Logo execute address can't be set)
+2011/10/28-v05: Fix SDRAM - Download and run issue
+2012/05/10-v05: Fix H27UAG8T2ATR Verify error issue
+		Fix MLC NAND flash writing sequence issue
+2012/06/13-v05: Support MXIC MX25L25635E SPI flash
+		Fix SPI flash issue when Turbowriter can't calculate the spi flash size.
+2012/07/10-v05: Support 4-Byte Address mode for SPI flash larger than 16MB
+		Support FA93QDN	& FA93SDN
+2012/07/11-v05: Change Turbowriter executing address to 4MB
+2012/09/25-v05: Support GigaDevice SPI flash
+2013/01/30-v05: Fix the issue that can't see the SPI image list
+2013/03/04-v05: Fix the issue that can't see the SPI image list
+2013/03/14-v05: Using SPIFLASH ID.ini function to support the SPI flash that not support (Size unit is KB)
+		[ID]		[SIZE]	
+		C84017		8192
+2013/03/25-v05: Fix SD set system area bug (Write operation doesn't work when image list exists and system area value is default value - 0xFFFFFFFF)
+2013/03/26-v05: Keep Clock setting from IBR (Remove Clock init function)
+2013/05/08-v05: Modify SPI flash Read/Write unit from Byte to Word
+2013/07/12-v05: Fix SD issue (Sometimes SD card is formated when SD card is first time written by Turbowriter)
+2013/10/14-v05: Fix Wrong NAND page per block value for 2K page Power on setting
+2014/06/20-v05: Check NAND Bad Block status before erase function
+2014/06/26-v05: Support NAND Normal/UBIFS mode
+2014/08/25-v05: Fix NAND flash property error with NAND Power-on-setting
+		Autowriter and Turbowriter use the same firmware code now.
+2014/10/27-V05: Support N3290xD & N3290xE
+		Support User-Define Setting in Boot Code Header for latest version IBR
+2014/11/07-v05: Add SPI Flash Reset Command to avoid 4-Byte Address mode issue
+2014/12/25-v05: Support UBIFS Image
+2015/03/27-v05: Fix Connection Fail issue when other device is connected to SPI pins.
+2015/07/28-v05: Support new NAND flash MXIC MX30LF1G18AC.
+2015/10/06-v05: Fix NAND Erase Fail issue (when Bad Block).
+2015/10/07-v05: Fix NAND Set System Reserved Area Fail issue (when Bad Block).
+2015/10/23-v05: Support eMMC and fix SD operation unstable issue.
+2017/05/03-v05: Change MSC device to Virtual disk for compatibility issue.
+2017/09/25-v05: Fix SPI issue. (Block 0 will be wrong after writing last block of 16MB SPI Flash)
+2017/12/27-v05: Add NAND Bad Block Rule CMD
+                Force the status field of CSW to 0 for Update Fail issue
+2018/08/17-v05: Remove String "FA93"
+2019/01/21-v05: Support UART Disable Function (Not Support before Version G)
+2019/04/18-v05: Modify NAND Bad Block check rule for UBIFS
+2019/10/15-v05: Fix unstable issue
+2020/12/17-v05: Support N3290xG & N3290xH
+2022/08/09-v05: Remove code for set bad block as good block if all data is 0xFF after block erase
+2026/05/12-v05: Fix Verify Enable fail issue
+2026/11/17-v06: Support N32906
+
+Notice: If you want to fix the USB transfer speed in FullSpeed mode, please rename the file 
+	FA93_musb_FullSpeed.bin to FA93_musb.bin and replace the origrinal one.
+
